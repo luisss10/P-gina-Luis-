@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galería sencillita</title>
+  <meta name="description" content="Página web sencilla con imágenes y una galería responsive." />
+  <style>
+    /* Estilos minimalistas y responsivos */
+    :root{
+      --bg:#0f0f10;
+      --card:#16181d;
+      --text:#eef1f5;
+      --muted:#aab2c0;
+      --brand:#7cd3ff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Helvetica,Arial,sans-serif;line-height:1.5}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      padding: clamp(16px, 4vw, 32px);
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid #22272e; background:linear-gradient(180deg,#121418,transparent);
+    }
+    .logo{font-weight:700;letter-spacing:.5px}
+    .badge{font-size:.85rem; color:var(--muted)}
+    .hero{
+      padding: clamp(24px, 6vw, 56px);
+      display:grid; gap:20px;
+      grid-template-columns: 1.2fr .8fr;
+    }
+    .hero h1{margin:.2em 0 .3em; font-size: clamp(1.6rem, 3.8vw, 3rem)}
+    .hero p{color:var(--muted); margin:0}
+    .hero .preview{
+      aspect-ratio: 16/10; border-radius:14px; overflow:hidden; background:#0b0c0f;
+      border:1px solid #242a33;
+    }
+    .hero img{width:100%; height:100%; object-fit:cover; display:block}
+    .cta{
+      margin-top: 12px; display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .btn{
+      padding:.7em 1.1em; border-radius:10px; border:1px solid #2a313b; background:#1a2028; color:var(--text);
+      cursor:pointer
+    }
+    .btn:hover{filter:brightness(1.06)}
+    .gallery{
+      padding: clamp(16px, 4vw, 28px);
+      display:grid; gap:14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    figure{
+      margin:0; background:var(--card); border:1px solid #232a32; border-radius:12px; overflow:hidden;
+      display:flex; flex-direction:column; min-height:100%;
+    }
+    figure img{width:100%; height:220px; object-fit:cover; display:block}
+    figcaption{padding:10px 12px; color:var(--muted); font-size:.95rem}
+    footer{
+      padding:20px; text-align:center; color:var(--muted); border-top:1px solid #22272e
+    }
+    @media (max-width: 820px){
+      .hero{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Mi Galería</div>
+    <div class="badge">Sencilla &amp; responsive</div>
+  </header>
+
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div>
+      <h1 id="titulo-hero">Hola, esta es una página con imágenes</h1>
+      <p>Plantilla básica pa’ que arranques, miarma. Cambia textos e imágenes a tu gusto. <em>Plug & play, easy-peasy.</em></p>
+      <div class="cta">
+        <a class="btn" href="#galeria">Ver galería</a>
+        <a class="btn" href="https://picsum.photos/" target="_blank" rel="noopener">Usar más fotos</a>
+      </div>
+    </div>
+    <div class="preview">
+      <!-- Imagen de portada (puedes cambiar la URL por la tuya) -->
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop"
+           alt="Paisaje con montañas al atardecer" width="1600" height="1000" loading="eager" />
+    </div>
+  </section>
+
+  <main id="galeria" class="gallery" aria-label="Galería de imágenes">
+    <!-- Tarjetas de imágenes de ejemplo -->
+    <figure>
+      <img src="https://picsum.photos/id/1015/800/600" alt="Río caudaloso entre montañas" width="800" height="600" loading="lazy" />
+      <figcaption>Río entre montañas — <span aria-hidden="true">#naturaleza</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://picsum.photos/id/1025/800/600" alt="Primer plano de un perro husky" width="800" height="600" loading="lazy" />
+      <figcaption>Husky simpaticón — <span aria-hidden="true">#animales</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://picsum.photos/id/1040/800/600" alt="Bosque con neblina por la mañana" width="800" height="600" loading="lazy" />
+      <figcaption>Bosque con bruma — <span aria-hidden="true">#paisaje</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://picsum.photos/id/1050/800/600" alt="Edificio moderno con líneas diagonales" width="800" height="600" loading="lazy" />
+      <figcaption>Arquitectura moderna — <span aria-hidden="true">#ciudad</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://picsum.photos/id/1069/800/600" alt="Persona caminando en dunas doradas" width="800" height="600" loading="lazy" />
+      <figcaption>Dunas al sol — <span aria-hidden="true">#viajes</span></figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://picsum.photos/id/1019/800/600" alt="Carretera recta hacia el horizonte" width="800" height="600" loading="lazy" />
+      <figcaption>Camino al horizonte — <span aria-hidden="true">#ontheroad</span></figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    Hecho con cariño. Cambia las imágenes por tus propias URLs o archivos locales (por ejemplo: <code>images/foto1.jpg</code>). ¡Órale, quedó chido!
+  </footer>
+</body>
+</html>
